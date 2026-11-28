@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b10">
+<title>AFTERHOURS — Personal Playground</title>
+<style>
+:root{--bg:#090b10;--panel:#11151e;--panel2:#171d29;--line:#252d3b;--text:#f3f5f8;--muted:#9ba6b7;--accent:#b8a7ff;--accent2:#7de0c3;--danger:#ff8c9b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#282143 0,transparent 38%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.55}
+a{color:inherit;text-decoration:none}.wrap{width:min(1080px,calc(100% - 36px));margin:auto}
+header{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}
+.brand{font-size:14px;font-weight:800;letter-spacing:.22em}.brand span{color:var(--accent)}
+nav{display:flex;gap:24px;color:var(--muted);font-size:13px}nav a:hover{color:var(--text)}
+.hero{padding:86px 0 68px;display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center}
+.eyebrow{color:var(--accent2);font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:700}
+h1{font-size:clamp(42px,7vw,76px);line-height:1.02;letter-spacing:-.06em;margin:18px 0}
+h1 em{font-style:normal;color:var(--accent)}.intro{max-width:510px;color:var(--muted);font-size:16px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:12px 17px;border-radius:12px;font-weight:650;font-size:13px;cursor:pointer;transition:.2s}
+.btn.primary{background:var(--accent);color:#171225;border-color:var(--accent)}.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.orbit{height:270px;display:grid;place-items:center;position:relative}
+.orbit:before,.orbit:after{content:"";position:absolute;border:1px solid #b8a7ff35;border-radius:50%;width:230px;height:230px}
+.orbit:after{width:175px;height:175px;border-color:#7de0c340}
+.orbit-core{width:112px;height:112px;border-radius:32px;display:grid;place-items:center;background:linear-gradient(145deg,#b8a7ff,#7563c9);box-shadow:0 0 80px #9b85ff55;transform:rotate(-8deg);font-size:40px}
+.orbit-label{position:absolute;bottom:8px;color:var(--muted);font-size:11px;letter-spacing:.16em}
+section{padding:34px 0 54px}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:20px;gap:20px}
+.kicker{color:var(--accent2);font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-weight:750}
+h2{font-size:27px;letter-spacing:-.04em;margin:5px 0 0}.sub{color:var(--muted);font-size:13px;margin:4px 0 0}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card{background:linear-gradient(145deg,#151b27,#10141c);border:1px solid var(--line);border-radius:20px;padding:24px;min-height:270px}
+.card-top{display:flex;justify-content:space-between;align-items:center}.iconbox{width:42px;height:42px;border-radius:13px;background:#b8a7ff18;color:var(--accent);display:grid;place-items:center;font-size:20px}
+.tag{font-size:10px;color:var(--accent2);letter-spacing:.12em;text-transform:uppercase}
+.card h3{font-size:21px;margin:17px 0 5px}.card p{font-size:13px;color:var(--muted);margin:0 0 18px}
+.game-area,.quiz-area{background:#0b0f17;border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:16px}
+.row{display:flex;gap:9px;flex-wrap:wrap}.field{min-width:0;flex:1;background:#151c28;border:1px solid #30394a;border-radius:10px;padding:12px;color:var(--text);font:inherit;outline:none}.field:focus{border-color:var(--accent)}
+.feedback{min-height:25px;color:var(--muted);font-size:13px;margin-top:12px}.feedback.good{color:var(--accent2)}.feedback.bad{color:var(--danger)}
+.stats{display:flex;gap:18px;margin-top:12px;color:var(--muted);font-size:11px}.stats strong{color:var(--text)}
+.question{font-weight:700;margin:0 0 13px}.answers{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.answer{background:#151c28;border:1px solid #30394a;color:var(--text);border-radius:10px;padding:11px;text-align:left;cursor:pointer;font-size:12px}.answer:hover:not(:disabled){border-color:var(--accent)}.answer:disabled{cursor:default;opacity:.8}.answer.correct{border-color:var(--accent2);background:#7de0c315}.answer.wrong{border-color:var(--danger);background:#ff8c9b15}
+.quiz-bottom{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;color:var(--muted);font-size:11px}
+.about{display:grid;grid-template-columns:.7fr 1.3fr;gap:24px;align-items:start}.about-box{padding:23px;border:1px solid var(--line);border-radius:18px;background:var(--panel)}.about-box p{margin:0;color:var(--muted);font-size:14px}
+footer{border-top:1px solid #ffffff12;padding:24px 0 34px;color:var(--muted);font-size:11px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+@media(max-width:720px){.hero{grid-template-columns:1fr;padding:62px 0 35px;gap:10px}.orbit{height:190px}.orbit:before{width:175px;height:175px}.orbit:after{width:135px;height:135px}.orbit-core{width:82px;height:82px;font-size:30px;border-radius:25px}.cards{grid-template-columns:1fr}.about{grid-template-columns:1fr}nav{gap:13px;font-size:11px}.section-head{align-items:start;flex-direction:column}.card{padding:19px}}
+@media(max-width:390px){.wrap{width:calc(100% - 24px)}nav{gap:9px}.brand{font-size:12px}.answers{grid-template-columns:1fr}}
+
+.brand-mark{display:inline-grid;place-items:center;width:25px;height:25px;margin-right:7px;border-radius:8px;background:linear-gradient(145deg,#b8a7ff,#7563c9);color:#171225;font-size:15px;letter-spacing:0;vertical-align:middle}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-12px) rotate(2deg)}}
+@keyframes pulseRing{0%,100%{transform:scale(1);opacity:.8}50%{transform:scale(1.07);opacity:.35}}
+.orbit-core{animation:floaty 5s ease-in-out infinite}.orbit:before{animation:pulseRing 7s ease-in-out infinite}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s ease}.reveal.visible{opacity:1;transform:translateY(0)}
+.game-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.choice-btn{flex:1;min-width:75px;padding:14px 8px;border-radius:12px;border:1px solid #30394a;background:#151c28;color:var(--text);cursor:pointer;font-size:13px}
+.choice-btn:hover{border-color:var(--accent);background:#b8a7ff12}
+.big-result{font-size:28px;font-weight:800;letter-spacing:-.04em;color:var(--accent);margin:10px 0}
+.profile-layout{display:grid;grid-template-columns:160px 1fr;gap:22px;align-items:center}
+.avatar{width:130px;height:130px;border-radius:34px;display:grid;place-items:center;background:linear-gradient(145deg,#b8a7ff,#7de0c3);color:#10131a;font-size:44px;font-weight:900;box-shadow:0 12px 45px #b8a7ff20}
+.profile-name{font-size:24px;font-weight:800;letter-spacing:-.04em;margin:4px 0}
+.profile-meta{font-size:12px;color:var(--muted)}
+.profile-edit{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap}
+.profile-edit .field{max-width:220px}
+@media(max-width:720px){.game-grid{grid-template-columns:1fr}.profile-layout{grid-template-columns:1fr}.avatar{width:100px;height:100px;font-size:34px}nav{gap:10px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="brand" href="#"><span class="brand-mark">✦</span> AFTER<span>HOURS</span></a>
+  <nav><a href="#games">Play</a><a href="#arcade">Game lab</a><a href="#quiz">Quiz</a><a href="#profile">Profile</a></nav>
+</header>
+<main>
+<section class="hero">
+  <div>
+    <div class="eyebrow">A PERSONAL PLAYGROUND</div>
+    <h1>Curiosity after<br> <em>hours.</em></h1>
+    <p class="intro">A little corner of the internet for quick games, movie knowledge and random challenges. Take a break. See what you know.</p>
+    <div class="actions"><a class="btn primary" href="#games">Explore the games ↓</a><a class="btn" href="#about">About this space</a></div>
+  </div>
+  <div class="orbit" aria-hidden="true"><div class="orbit-core">✦</div><div class="orbit-label">THINK · PLAY · REPEAT</div></div>
+</section>
+
+<section id="games">
+  <div class="section-head"><div><div class="kicker">01 / MINI GAME</div><h2>Number hunt</h2><p class="sub">Can you find the hidden number?</p></div><span class="tag">1–100</span></div>
+  <div class="card">
+    <div class="card-top"><div class="iconbox">⌁</div><span class="tag">GUESSING GAME</span></div>
+    <h3>One number. Ten chances.</h3>
+    <p>I'm thinking of a number between 1 and 100. Make a guess and I'll tell you whether to go higher or lower.</p>
+    <div class="game-area">
+      <div class="row"><input class="field" id="guessInput" type="number" min="1" max="100" placeholder="Enter a number (1–100)" aria-label="Your guess"><button class="btn primary" id="guessBtn">Guess</button></div>
+      <div class="feedback" id="gameFeedback" aria-live="polite">Your first guess is waiting.</div>
+      <div class="stats"><span>Attempts: <strong id="attempts">0</strong>/10</span><span>Best: <strong id="best">—</strong></span></div>
+      <div style="margin-top:14px"><button class="btn" id="newGame">New game ↻</button></div>
+    </div>
+  </div>
+</section>
+
+
+<section id="arcade" class="reveal">
+  <div class="section-head"><div><div class="kicker">02 / GAME LAB</div><h2>Two more ways to play.</h2><p class="sub">Quick challenges. No downloads. Just your browser.</p></div><span class="tag">ARCADE</span></div>
+  <div class="game-grid">
+    <div class="card">
+      <div class="card-top"><div class="iconbox">✊</div><span class="tag">CLASSIC DUEL</span></div>
+      <h3>Rock · Paper · Scissors</h3>
+      <p>Pick your move and challenge the computer.</p>
+      <div class="game-area">
+        <div class="row" id="rpsChoices">
+          <button class="choice-btn" data-move="rock">✊ Rock</button>
+          <button class="choice-btn" data-move="paper">✋ Paper</button>
+          <button class="choice-btn" data-move="scissors">✌️ Scissors</button>
+        </div>
+        <div class="feedback" id="rpsFeedback" aria-live="polite">Make your move.</div>
+        <div class="stats"><span>Wins: <strong id="rpsWins">0</strong></span><span>Losses: <strong id="rpsLosses">0</strong></span><span>Draws: <strong id="rpsDraws">0</strong></span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-top"><div class="iconbox">⚡</div><span class="tag">REFLEX TEST</span></div>
+      <h3>Reaction timer</h3>
+      <p>Wait for the panel to turn green, then tap as quickly as possible. Don't tap early.</p>
+      <div class="game-area">
+        <button class="btn" id="reactionStart">Start test</button>
+        <button class="btn" id="reactionPad" style="display:block;width:100%;min-height:82px;margin-top:12px;background:#202637" disabled>Wait for green…</button>
+        <div class="big-result" id="reactionResult">— ms</div>
+        <div class="feedback" id="reactionFeedback" aria-live="polite">Your best reaction is saved on this device.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="quiz" class="reveal">
+  <div class="section-head"><div><div class="kicker">03 / MOVIE QUIZ</div><h2>Marvel & movie trivia</h2><p class="sub">A quick test for the movie enthusiast.</p></div><span class="tag">5 QUESTIONS</span></div>
+  <div class="card">
+    <div class="card-top"><div class="iconbox">✧</div><span class="tag">KNOW YOUR CINEMA</span></div>
+    <h3>How much do you remember?</h3>
+    <p>Choose an answer for each question. Your score appears at the end.</p>
+    <div class="quiz-area">
+      <div class="quiz-bottom" style="margin:0 0 14px"><span id="progress">QUESTION 1 / 5</span><span id="scoreLive">SCORE: 0</span></div>
+      <p class="question" id="questionText"></p>
+      <div class="answers" id="answerList"></div>
+      <div class="feedback" id="quizFeedback" aria-live="polite">Choose your answer to continue.</div>
+      <div class="quiz-bottom"><span id="explanation"></span><button class="btn primary" id="nextQuestion" disabled>Next →</button></div>
+    </div>
+  </div>
+</section>
+
+
+<section id="profile" class="reveal">
+  <div class="section-head"><div><div class="kicker">04 / PROFILE</div><h2>The person behind the page.</h2><p class="sub">A little introduction. Make it yours.</p></div></div>
+  <div class="about-box profile-layout">
+    <div class="avatar" id="avatarInitial">Y</div>
+    <div>
+      <div class="kicker">WELCOME TO MY SPACE</div>
+      <div class="profile-name" id="profileDisplay">Your name</div>
+      <div class="profile-meta" id="profileBio">Curious mind · Movie enthusiast · Always exploring</div>
+      <div class="profile-edit">
+        <input class="field" id="nameInput" maxlength="28" placeholder="Display name (AFTERHOURS)" aria-label="Display name">
+        <input class="field" id="bioInput" maxlength="90" placeholder="A short bio" aria-label="A short bio">
+        <button class="btn primary" id="saveProfile">Save profile</button>
+      </div>
+      <div class="feedback" id="profileFeedback" aria-live="polite">Your profile is saved only in this browser.</div>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="reveal">
+  <div class="section-head"><div><div class="kicker">03 / THE SPACE</div><h2>Made for curiosity.</h2></div></div>
+  <div class="about">
+    <div class="about-box"><div class="kicker">THE IDEA</div><h3 style="margin:8px 0">Small things. Good breaks.</h3></div>
+    <div class="about-box"><p>This is a personal mini-website: simple, dark and distraction-free. The games run right in your browser. No account or sign-in is needed. Make it yours by changing the title, colours, questions or adding new sections.</p></div>
+  </div>
+</section>
+</main>
+<footer><span>© <span id="year"></span> AFTERHOURS</span><span>Built for the curious. No sign-in required.</span></footer>
+</div>
+<script>
+document.getElementById('year').textContent=new Date().getFullYear();
+// Number guessing game
+let secret=0,tries=0,best=localStorage.getItem('afterhoursBest')||null,finished=false;
+const input=document.getElementById('guessInput'),feedback=document.getElementById('gameFeedback');
+document.getElementById('best').textContent=best??'—';
+function startGame(){secret=Math.floor(Math.random()*100)+1;tries=0;finished=false;input.value='';input.disabled=false;document.getElementById('guessBtn').disabled=false;document.getElementById('attempts').textContent='0';feedback.textContent='New number selected. Make your move.';feedback.className='feedback';}
+function makeGuess(){const n=Number(input.value);if(!input.value||!Number.isInteger(n)||n<1||n>100){feedback.textContent='Enter a whole number from 1 to 100.';feedback.className='feedback bad';return;}if(finished)return;tries++;document.getElementById('attempts').textContent=tries;
+ if(n===secret){finished=true;feedback.textContent=`You found it in ${tries} ${tries===1?'try':'tries'}! Nice work.`;feedback.className='feedback good';if(!best||tries<Number(best)){best=tries;localStorage.setItem('afterhoursBest',best);document.getElementById('best').textContent=best;}input.disabled=true;document.getElementById('guessBtn').disabled=true;}
+ else if(tries>=10){finished=true;feedback.textContent=`Out of tries! The number was ${secret}. Start a new game to try again.`;feedback.className='feedback bad';input.disabled=true;document.getElementById('guessBtn').disabled=true;}
+ else{feedback.textContent=n<secret?'Too low — go higher.': 'Too high — go lower.';feedback.className='feedback';input.select();}}
+document.getElementById('guessBtn').addEventListener('click',makeGuess);input.addEventListener('keydown',e=>{if(e.key==='Enter')makeGuess()});document.getElementById('newGame').addEventListener('click',startGame);startGame();
+// Original short-form movie trivia
+const questions=[
+ {q:'What is the name of Thor’s hammer?',a:['Stormbreaker','Mjolnir','Gungnir','Hofund'],c:1,e:'Thor is famously associated with Mjolnir.'},
+ {q:'In The Lion King, what is Simba’s father called?',a:['Scar','Rafiki','Mufasa','Zazu'],c:2,e:'Mufasa is Simba’s father and the king of the Pride Lands.'},
+ {q:'Which fictional school does Harry Potter attend?',a:['Beauxbatons','Hogwarts','Durmstrang','Ilvermorny'],c:1,e:'Harry attends Hogwarts School of Witchcraft and Wizardry.'},
+ {q:'What is the name of the kingdom in Frozen?',a:['Arendelle','Corona','Genovia','Narnia'],c:0,e:'The story of Frozen is set in the kingdom of Arendelle.'},
+ {q:'Which superhero is known as the “Dark Knight”?',a:['Spider-Man','Superman','Batman','Daredevil'],c:2,e:'Batman is widely known by the title the Dark Knight.'}
+];
+let qi=0,score=0,locked=false;
+const qText=document.getElementById('questionText'),list=document.getElementById('answerList'),qFeed=document.getElementById('quizFeedback'),explain=document.getElementById('explanation'),next=document.getElementById('nextQuestion');
+function renderQuestion(){locked=false;const q=questions[qi];document.getElementById('progress').textContent=`QUESTION ${qi+1} / ${questions.length}`;document.getElementById('scoreLive').textContent=`SCORE: ${score}`;qText.textContent=q.q;list.innerHTML='';q.a.forEach((answer,i)=>{const b=document.createElement('button');b.className='answer';b.textContent=answer;b.addEventListener('click',()=>choose(i));list.appendChild(b)});qFeed.textContent='Choose your answer to continue.';qFeed.className='feedback';explain.textContent='';next.disabled=true;next.textContent=qi===questions.length-1?'See results':'Next →';}
+function choose(i){if(locked)return;locked=true;const q=questions[qi],buttons=[...list.children];buttons.forEach((b,j)=>{b.disabled=true;if(j===q.c)b.classList.add('correct');if(j===i&&i!==q.c)b.classList.add('wrong')});if(i===q.c){score++;qFeed.textContent='Correct — nicely done!';qFeed.className='feedback good'}else{qFeed.textContent=`Not quite. The answer is ${q.a[q.c]}.`;qFeed.className='feedback bad'}explain.textContent=q.e;document.getElementById('scoreLive').textContent=`SCORE: ${score}`;next.disabled=false;}
+next.addEventListener('click',()=>{if(qi<questions.length-1){qi++;renderQuestion()}else{qText.textContent=`You scored ${score} out of ${questions.length}!`;list.innerHTML='';qFeed.textContent=score===5?'Perfect score. You know your movies!':score>=3?'Good run. Try again to get a perfect score.':'A movie marathon might help!';qFeed.className='feedback good';explain.textContent='';next.textContent='Play again ↻';next.disabled=false;next.onclick=()=>{qi=0;score=0;next.onclick=null;renderQuestion()};}});
+renderQuestion();
+
+// Rock, paper, scissors
+const rpsTotals={wins:0,losses:0,draws:0};
+const rpsNames={rock:'✊ Rock',paper:'✋ Paper',scissors:'✌️ Scissors'};
+document.querySelectorAll('#rpsChoices [data-move]').forEach(button=>{
+ button.addEventListener('click',()=>{
+  const player=button.dataset.move, moves=['rock','paper','scissors'], computer=moves[Math.floor(Math.random()*3)];
+  let result='draw';
+  if(player!==computer){
+   result=({rock:'scissors',paper:'rock',scissors:'paper'})[player]===computer?'win':'loss';
+  }
+  if(result==='win')rpsTotals.wins++;else if(result==='loss')rpsTotals.losses++;else rpsTotals.draws++;
+  document.getElementById('rpsWins').textContent=rpsTotals.wins;
+  document.getElementById('rpsLosses').textContent=rpsTotals.losses;
+  document.getElementById('rpsDraws').textContent=rpsTotals.draws;
+  const message=result==='win'?'You win this round!':result==='loss'?'Computer wins this round.':'It’s a draw.';
+  const out=document.getElementById('rpsFeedback');
+  out.textContent=`You: ${rpsNames[player]} · Computer: ${rpsNames[computer]}. ${message}`;
+  out.className='feedback '+(result==='win'?'good':result==='loss'?'bad':'');
+ });
+});
+
+// Reaction timer
+let reactionTimeout=null,reactionStarted=0,reactionState='idle';
+const reactionPad=document.getElementById('reactionPad'),reactionStart=document.getElementById('reactionStart');
+let reactionBest=localStorage.getItem('afterhoursReactionBest');
+function resetReaction(){clearTimeout(reactionTimeout);reactionState='waiting';reactionPad.disabled=false;reactionPad.textContent='Wait for green…';reactionPad.style.background='#202637';document.getElementById('reactionResult').textContent='— ms';document.getElementById('reactionFeedback').textContent='Stay ready…';reactionStart.disabled=true;reactionTimeout=setTimeout(()=>{if(reactionState==='waiting'){reactionState='go';reactionStarted=performance.now();reactionPad.textContent='TAP NOW!';reactionPad.style.background='#176b51';}},1200+Math.random()*3000);}
+reactionStart.addEventListener('click',resetReaction);
+reactionPad.addEventListener('click',()=>{
+ const out=document.getElementById('reactionFeedback');
+ if(reactionState==='waiting'){clearTimeout(reactionTimeout);reactionState='idle';reactionPad.disabled=true;reactionPad.style.background='#713746';reactionPad.textContent='Too soon!';out.textContent='You jumped the signal. Start another test.';out.className='feedback bad';reactionStart.disabled=false;return;}
+ if(reactionState==='go'){const ms=Math.round(performance.now()-reactionStarted);reactionState='idle';reactionPad.disabled=true;reactionPad.style.background='#202637';reactionPad.textContent='Test complete';document.getElementById('reactionResult').textContent=ms+' ms';if(!reactionBest||ms<Number(reactionBest)){reactionBest=ms;localStorage.setItem('afterhoursReactionBest',ms);out.textContent='New personal best!';out.className='feedback good';}else{out.textContent='Nice reflexes. Best: '+reactionBest+' ms';out.className='feedback';}reactionStart.disabled=false;}
+});
+
+// Editable local profile
+const profileName=document.getElementById('profileDisplay'),profileBio=document.getElementById('profileBio'),avatarInitial=document.getElementById('avatarInitial');
+const savedBio=localStorage.getItem('afterhoursProfileBio');
+// Use the site identity as the profile name; do not display a visitor's personal name.
+localStorage.setItem('afterhoursProfileName','AFTERHOURS');
+profileName.textContent='AFTERHOURS';
+avatarInitial.textContent='A';
+if(savedBio)profileBio.textContent=savedBio;
+document.getElementById('saveProfile').addEventListener('click',()=>{
+ const name='AFTERHOURS',bio=document.getElementById('bioInput').value.trim();
+ localStorage.setItem('afterhoursProfileName',name);localStorage.setItem('afterhoursProfileBio',bio||'Curious mind · Movie enthusiast · Always exploring');
+ profileName.textContent=name;avatarInitial.textContent=name.charAt(0).toUpperCase();profileBio.textContent=bio||'Curious mind · Movie enthusiast · Always exploring';
+ document.getElementById('profileFeedback').textContent='Profile saved on this device.';document.getElementById('profileFeedback').className='feedback good';
+});
+
+// Gentle reveal-on-scroll animation, with reduced-motion support.
+if('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+ const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');revealObserver.unobserve(entry.target);}}),{threshold:.12});
+ document.querySelectorAll('.reveal').forEach(el=>revealObserver.observe(el));
+}else{document.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible'));}
+
+</script>
+</body>
+</html>
